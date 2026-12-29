@@ -112,8 +112,13 @@ const LINKS = [
 ];
 // Os vídeos vêm sozinhos do YouTube. Para esconder um, edite IGNORAR em atualizar.py
 const TODOS_OS_VIDEOS = "https://www.youtube.com/@galhoexplica/shorts";
-// Lista do curso: endereço do Apps Script. Vazio = formulário escondido
-const LISTA_URL = "";
+// Lista do curso: os cadastros vão para um Google Forms. url vazia = formulário escondido
+const LISTA = {
+  url: "https://docs.google.com/forms/d/e/1FAIpQLSc3Q8mXFK-El4uhGnUnnYtE3s1Pw69AATn-USPi4kCGGn6Www/formResponse",
+  nome: "entry.92897572",
+  email: "entry.1481677148",
+  dificuldade: "entry.1737684817",
+};
 /* ===== FIM DA EDIÇÃO ===== */
 
 const ICONES = {
@@ -149,19 +154,21 @@ for (const l of LINKS) {
 }
 $("todos").href = TODOS_OS_VIDEOS;
 $("todos").prepend(icone("youtube"));
-if (LISTA_URL) for (const e of document.querySelectorAll(".lista")) e.hidden = false;
+if (LISTA.url) for (const e of document.querySelectorAll(".lista")) e.hidden = false;
 $("form").addEventListener("submit", async ev => {
   ev.preventDefault();
   const form = ev.target, botao = $("f-enviar"), aviso = $("retorno");
   botao.disabled = true; botao.textContent = "Enviando..."; aviso.textContent = "";
   try {
-    const r = await fetch(LISTA_URL, { method: "POST", body: new URLSearchParams(new FormData(form)), signal: AbortSignal.timeout(25000) });
-    if (!(await r.json()).ok) throw new Error("recusado");
+    const dados = new URLSearchParams();
+    for (const c of ["nome", "email", "dificuldade"]) dados.set(LISTA[c], form.elements[c].value.trim().replace(/\s+/g, " "));
+    // no-cors: o Google não deixa ler a resposta, só dá para detectar falha de conexão
+    if (!form.elements.site.value) await fetch(LISTA.url, { method: "POST", mode: "no-cors", body: dados, signal: AbortSignal.timeout(20000) });
     form.remove();
     aviso.textContent = "Pronto, você está na lista! Aviso por e-mail quando o curso abrir.";
     aviso.focus();
   } catch {
-    aviso.textContent = "Não consegui enviar. Confira os dados e tente de novo.";
+    aviso.textContent = "Não consegui enviar. Confira sua internet e tente de novo.";
     botao.disabled = false; botao.textContent = "Quero saber primeiro";
   }
 });
