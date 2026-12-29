@@ -44,6 +44,25 @@ section{flex:1;width:100%;max-width:1000px;margin:0 auto;padding:0 20px 40px;tex
 @media(min-width:680px){#videos{grid-template-columns:repeat(4,minmax(0,1fr))}}
 footer{background:var(--vinho);color:var(--creme);text-align:center;padding:4px 20px 22px;font-size:15px;position:relative;margin-top:48px}
 footer svg{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:44px;display:block}
+.lista[hidden]{display:none!important}
+#chamada{display:block;margin-top:24px;padding:12px 16px;border:4px solid var(--preto);border-radius:20px;background:var(--vinho);color:var(--creme);text-decoration:none;line-height:1.3;box-shadow:0 5px 0 #4a0812,0 5px 0 4px var(--preto)}
+#chamada b{display:block;font-size:19px;font-weight:600}
+#curso{max-width:520px;margin:0 auto 44px;padding-top:20px;font-size:17px}
+#curso h2{margin-bottom:10px}
+#curso p{margin:0 0 20px}
+form{display:grid;gap:6px;text-align:left}
+form label{font-weight:600;margin-top:10px}
+form input,form textarea{width:100%;font:500 17px/1.4 Fredoka,system-ui,sans-serif;color:var(--preto);background:var(--creme);border:4px solid var(--preto);border-radius:16px;padding:11px 14px;resize:vertical}
+form .aceite{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:15px;line-height:1.4}
+.aceite input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--amarelo)}
+.fora{position:absolute;left:-9999px}
+form button{min-height:60px;margin-top:16px;font:600 19px Fredoka,system-ui,sans-serif;color:var(--preto);background:var(--amarelo);border:4px solid var(--preto);border-radius:20px;cursor:pointer}
+form button:disabled{opacity:.7;cursor:wait}
+form :focus-visible{outline:3px solid #fff;outline-offset:2px}
+#retorno{font-size:19px;font-weight:600;outline:0}
+#curso #retorno{margin:16px 0 0}
+#curso #retorno:empty{display:none}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){li a,#todos,#videos a{transition:none}}
 </style>
 </head>
@@ -52,10 +71,28 @@ footer svg{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:44
 <main>
 <p id="bio"></p>
 <ul id="links"></ul>
+<a id="chamada" class="lista" href="#curso" hidden><b>Quer fazer vídeos como os meus?</b>Entre na lista do curso</a>
 <p id="aviso" hidden>Conteúdo de exemplo: nome e links ainda não são os definitivos.</p>
 </main>
 <section id="historias" hidden><h2>Louco ou gênio?</h2><div id="videos"></div><a id="todos" target="_blank" rel="noopener">Ver todos no YouTube</a></section>
-<footer><svg viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"><path fill="#140607" d="M0 24q150-36 300-8t300 0 300 0 300-8v36H0Z"/><path fill="#7a1220" d="M0 32q150-36 300-8t300 0 300 0 300-8v28H0Z"/></svg>@galhoexplica</footer>
+<footer><svg viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"><path fill="#140607" d="M0 24q150-36 300-8t300 0 300 0 300-8v36H0Z"/><path fill="#7a1220" d="M0 32q150-36 300-8t300 0 300 0 300-8v28H0Z"/></svg>
+<div id="curso" class="lista" hidden>
+<h2>Vem curso aí</h2>
+<p>Estou preparando um curso para ensinar como faço os vídeos do canal. Entre na lista e saiba primeiro.</p>
+<form id="form">
+<label for="f-nome">Nome</label>
+<input id="f-nome" name="nome" autocomplete="given-name" maxlength="80" required>
+<label for="f-email">E-mail</label>
+<input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+<label for="f-dif">O que mais te trava para fazer vídeos? (opcional)</label>
+<textarea id="f-dif" name="dificuldade" rows="3" maxlength="500"></textarea>
+<div class="fora" aria-hidden="true"><label for="f-site">Não preencha</label><input id="f-site" name="site" tabindex="-1" autocomplete="off"></div>
+<label class="aceite"><input id="f-aceite" name="aceite" type="checkbox" value="sim" required><span>Aceito receber e-mails sobre o curso. Uso seus dados só para isso, e você pode sair quando quiser chamando @galhoexplica no Instagram.</span></label>
+<button id="f-enviar">Quero saber primeiro</button>
+</form>
+<p id="retorno" role="status" tabindex="-1"></p>
+</div>
+@galhoexplica</footer>
 <script>
 {
 /* ===== EDITE AQUI =====
@@ -75,6 +112,8 @@ const LINKS = [
 ];
 // Os vídeos vêm sozinhos do YouTube. Para esconder um, edite IGNORAR em atualizar.py
 const TODOS_OS_VIDEOS = "https://www.youtube.com/@galhoexplica/shorts";
+// Lista do curso: endereço do Apps Script. Vazio = formulário escondido
+const LISTA_URL = "";
 /* ===== FIM DA EDIÇÃO ===== */
 
 const ICONES = {
@@ -110,6 +149,22 @@ for (const l of LINKS) {
 }
 $("todos").href = TODOS_OS_VIDEOS;
 $("todos").prepend(icone("youtube"));
+if (LISTA_URL) for (const e of document.querySelectorAll(".lista")) e.hidden = false;
+$("form").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const form = ev.target, botao = $("f-enviar"), aviso = $("retorno");
+  botao.disabled = true; botao.textContent = "Enviando..."; aviso.textContent = "";
+  try {
+    const r = await fetch(LISTA_URL, { method: "POST", body: new URLSearchParams(new FormData(form)), signal: AbortSignal.timeout(25000) });
+    if (!(await r.json()).ok) throw new Error("recusado");
+    form.remove();
+    aviso.textContent = "Pronto, você está na lista! Aviso por e-mail quando o curso abrir.";
+    aviso.focus();
+  } catch {
+    aviso.textContent = "Não consegui enviar. Confira os dados e tente de novo.";
+    botao.disabled = false; botao.textContent = "Quero saber primeiro";
+  }
+});
 const mostrarVideos = lista => {
   $("videos").replaceChildren(...lista.map(v => {
     const a = el("a"), img = el("img");
