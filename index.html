@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Galho Explica</title>
-<meta name="claude:search" content="Página de links do Galho Explica no estilo Linktree. O visitante toca em um botão para abrir o Instagram, o YouTube ou o TikTok, ou em uma capa para ver um vídeo. Visual retrô amarelo, vinho e creme com o letreiro Galho em destaque. Também chamada de link na bio, bio link ou cartão de visitas digital.">
+<meta name="claude:search" content="Página de links do Galho Explica no estilo Linktree. O visitante toca em um botão para abrir o Instagram, o YouTube ou o TikTok, em uma capa para ver um vídeo recente ou no botão para ver todos. Visual retrô amarelo, vinho e creme com o letreiro Galho em destaque. Também chamada de link na bio, bio link ou cartão de visitas digital.">
 <meta name="description" content="Histórias reais tão absurdas que parecem mentira.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fec61b">
@@ -19,25 +19,23 @@
 *{box-sizing:border-box;min-width:0}
 :root{--amarelo:#fec61b;--sol:#ffd652;--vinho:#7a1220;--creme:#fce3b4;--preto:#140607}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;color-scheme:light;background:var(--amarelo);color:var(--preto);font:500 17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
-header{position:relative;padding:44px 16px 0;text-align:center}
+header{position:relative;padding:30px 16px 0;text-align:center}
 body::before{content:"";position:fixed;z-index:-1;inset:0;background:repeating-conic-gradient(at 50% 150px,var(--sol) 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(circle at 50% 150px,#000 200px,transparent 800px);mask:radial-gradient(circle at 50% 150px,#000 200px,transparent 800px)}
 #logo{display:block;width:min(100%,620px);height:auto;margin:auto}
-main{width:100%;max-width:560px;margin:0 auto;padding:14px 20px 48px;text-align:center}
+main{width:100%;max-width:560px;margin:0 auto;padding:8px 20px 38px;text-align:center}
 h1{margin:0}
 h2{margin:0;font:400 clamp(38px,11vw,52px)/1.1 Shrikhand,"Cooper Black",Georgia,serif;color:var(--creme);-webkit-text-stroke:9px var(--preto);paint-order:stroke fill;text-shadow:0 5px 0 var(--preto);overflow-wrap:anywhere}
-#bio{margin:12px auto 24px;max-width:38ch;font-size:19px;text-wrap:balance}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:20px}
-li a{display:flex;align-items:center;gap:16px;min-height:68px;padding:10px 22px;border:4px solid var(--preto);border-radius:24px;background:var(--creme);color:var(--preto);text-decoration:none;text-align:left;box-shadow:0 5px 0 var(--vinho),0 5px 0 4px var(--preto);transition:transform .12s,box-shadow .12s}
-li:first-child a{background:var(--vinho);color:var(--creme);box-shadow:0 5px 0 #4a0812,0 5px 0 4px var(--preto)}
-li a:hover{transform:translateY(-2px)}
-li a:active{transform:translateY(5px);box-shadow:0 0 0 var(--vinho),0 0 0 4px var(--preto)}
+#bio{margin:8px auto 20px;max-width:38ch;font-size:19px;text-wrap:balance}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+li a,#todos{display:flex;align-items:center;justify-content:center;border:4px solid var(--preto);border-radius:20px;color:var(--preto);background:var(--creme);text-decoration:none;font-weight:600;box-shadow:0 5px 0 var(--vinho),0 5px 0 4px var(--preto);transition:transform .12s,box-shadow .12s}
+li a{flex-direction:column;gap:4px;min-height:72px;padding:8px 4px;font-size:16px;line-height:1.2}
+#todos{gap:12px;max-width:400px;min-height:64px;margin:36px auto 0;padding:10px 20px;font-size:19px;background:var(--vinho);color:var(--creme);box-shadow:0 5px 0 #4a0812,0 5px 0 4px var(--preto)}
+li a:hover,#todos:hover{transform:translateY(-2px)}
+li a:active,#todos:active{transform:translateY(5px);box-shadow:0 0 0 var(--vinho),0 0 0 4px var(--preto)}
 a:focus-visible{outline:4px solid #fff;outline-offset:6px}
-li svg{flex:none;width:28px;height:28px;fill:currentColor}
-b,small{display:block;line-height:1.3;overflow-wrap:anywhere}
-b{font-size:19px;font-weight:600}
-small{font-size:15px}
+svg.ic{flex:none;width:28px;height:28px;fill:currentColor}
 #aviso{margin:28px 0 0;font-size:14px}
-h2{font-size:clamp(32px,9vw,42px);margin-bottom:22px}
+h2{font-size:clamp(32px,9vw,42px);margin-bottom:18px}
 section{flex:1;width:100%;max-width:1000px;margin:0 auto;padding:0 20px 40px;text-align:center}
 #videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
 #videos a{color:var(--preto);text-decoration:none;font-weight:600;line-height:1.25;transition:transform .12s}
@@ -46,7 +44,7 @@ section{flex:1;width:100%;max-width:1000px;margin:0 auto;padding:0 20px 40px;tex
 @media(min-width:680px){#videos{grid-template-columns:repeat(4,minmax(0,1fr))}}
 footer{background:var(--vinho);color:var(--creme);text-align:center;padding:4px 20px 22px;font-size:15px;position:relative;margin-top:48px}
 footer svg{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:44px;display:block}
-@media(prefers-reduced-motion:reduce){li a,#videos a{transition:none}}
+@media(prefers-reduced-motion:reduce){li a,#todos,#videos a{transition:none}}
 </style>
 </head>
 <body>
@@ -56,13 +54,13 @@ footer svg{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:44
 <ul id="links"></ul>
 <p id="aviso" hidden>Conteúdo de exemplo: nome e links ainda não são os definitivos.</p>
 </main>
-<section id="historias" hidden><h2>Louco ou gênio?</h2><div id="videos"></div></section>
+<section id="historias" hidden><h2>Louco ou gênio?</h2><div id="videos"></div><a id="todos" target="_blank" rel="noopener">Ver todos no YouTube</a></section>
 <footer><svg viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"><path fill="#140607" d="M0 24q150-36 300-8t300 0 300 0 300-8v36H0Z"/><path fill="#7a1220" d="M0 32q150-36 300-8t300 0 300 0 300-8v28H0Z"/></svg>@galhoexplica</footer>
 <script>
 {
 /* ===== EDITE AQUI =====
    Troque os textos e URLs. Para remover uma rede, apague a linha.
-   Para mudar a ordem, mova a linha: a primeira fica em destaque.
+   Para mudar a ordem, mova a linha: elas aparecem lado a lado.
    Ícones: instagram tiktok youtube linkedin whatsapp x facebook
            github spotify telegram site email                       */
 const PERFIL = {
@@ -71,11 +69,12 @@ const PERFIL = {
   exemplo: false,  // true mostra o aviso de conteúdo de exemplo
 };
 const LINKS = [
-  { icone: "instagram", titulo: "Instagram", detalhe: "@galhoexplica", url: "https://www.instagram.com/galhoexplica" },
-  { icone: "youtube", titulo: "YouTube", detalhe: "@galhoexplica", url: "https://www.youtube.com/@galhoexplica" },
-  { icone: "tiktok", titulo: "TikTok", detalhe: "@galhoexplica", url: "https://www.tiktok.com/@galhoexplica" },
+  { icone: "instagram", titulo: "Instagram", url: "https://www.instagram.com/galhoexplica" },
+  { icone: "youtube", titulo: "YouTube", url: "https://www.youtube.com/@galhoexplica" },
+  { icone: "tiktok", titulo: "TikTok", url: "https://www.tiktok.com/@galhoexplica" },
 ];
 // Os vídeos vêm sozinhos do YouTube. Para esconder um, edite IGNORAR em atualizar.py
+const TODOS_OS_VIDEOS = "https://www.youtube.com/@galhoexplica/shorts";
 /* ===== FIM DA EDIÇÃO ===== */
 
 const ICONES = {
@@ -98,15 +97,19 @@ const el = (tag, texto) => { const e = document.createElement(tag); if (texto) e
 $("bio").textContent = PERFIL.bio;
 $("aviso").hidden = !PERFIL.exemplo;
 if (!PERFIL.exemplo) document.title = PERFIL.nome;
-for (const l of LINKS) {
-  const li = el("li"), a = el("a"), txt = el("span");
-  a.href = l.url; a.target = "_blank"; a.rel = "noopener";
+const icone = nome => {
   const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), path = document.createElementNS(NS, "path");
-  svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true");
-  path.setAttribute("d", ICONES[l.icone] || ICONES.site); svg.append(path);
-  txt.append(el("b", l.titulo)); if (l.detalhe) txt.append(el("small", l.detalhe));
-  a.append(svg, txt); li.append(a); $("links").append(li);
+  svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", "ic");
+  path.setAttribute("d", ICONES[nome] || ICONES.site); svg.append(path);
+  return svg;
+};
+for (const l of LINKS) {
+  const li = el("li"), a = el("a");
+  a.href = l.url; a.target = "_blank"; a.rel = "noopener";
+  a.append(icone(l.icone), el("span", l.titulo)); li.append(a); $("links").append(li);
 }
+$("todos").href = TODOS_OS_VIDEOS;
+$("todos").prepend(icone("youtube"));
 const mostrarVideos = lista => {
   $("videos").replaceChildren(...lista.map(v => {
     const a = el("a"), img = el("img");
