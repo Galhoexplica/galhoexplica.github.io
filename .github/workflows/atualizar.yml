@@ -1,0 +1,56 @@
+name: Atualizar site
+
+on:
+  schedule:
+    - cron: "7,37 * * * *" # a cada 30 minutos
+  push:
+    branches: [main]
+  workflow_dispatch: # botão "Run workflow"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Buscar últimos vídeos
+        run: python3 atualizar.py
+
+      - name: Salvar se houver novidade
+        id: salvar
+        run: |
+          git add videos.json capas
+          if git diff --cached --quiet; then
+            echo "Nenhum vídeo novo."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Atualiza últimos vídeos"
+            git push
+            echo "mudou=sim" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/configure-pages@v6
+        if: steps.salvar.outputs.mudou == 'sim' || github.event_name != 'schedule'
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.salvar.outputs.mudou == 'sim' || github.event_name != 'schedule'
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v5
+        if: steps.salvar.outputs.mudou == 'sim' || github.event_name != 'schedule'
