@@ -16,29 +16,28 @@
 *{box-sizing:border-box;min-width:0}
 :root{--fundo:#0e0906;--alto:#1b120c;--linha:#3b2a1f;--texto:#fff3e4;--fraco:#c9b5a2;--fogo:#ff7a2f;--tinta:#1a0a02}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--fundo);color:var(--texto);font:500 18px/1.6 Manrope,system-ui,sans-serif;color-scheme:dark;overflow-x:clip}
+body{margin:0;background:var(--fundo);color:var(--texto);font:500 17px/1.55 Manrope,system-ui,sans-serif;color-scheme:dark;overflow-x:clip}
 img,video{display:block;max-width:100%}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 .w{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
 h1,h2,.num{font-family:"Bricolage Grotesque",Manrope,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1;margin:0;text-wrap:balance}
-h1{font-size:clamp(43px,11.6vw,82px)}
-h2{font-size:clamp(35px,8.6vw,60px)}
+h2{font-size:clamp(30px,7.6vw,48px)}
 h3{margin:0;font-size:20px;font-weight:800;line-height:1.3}
 p{margin:0;max-width:58ch}
-.sub{color:var(--fraco);font-size:19px;margin-top:18px}
-section{padding:clamp(72px,11vw,120px) 0}
-.b{display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:14px 32px;border:0;border-radius:16px;background:var(--fogo);color:var(--tinta);font:800 19px/1.2 Manrope,sans-serif;text-decoration:none;text-align:center;transition:transform .15s,background .15s}
+.sub{color:var(--fraco);font-size:17px;margin-top:12px}
+section{padding:clamp(46px,6.4vw,78px) 0}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border:0;border-radius:16px;background:var(--fogo);color:var(--tinta);font:800 18px/1.2 Manrope,sans-serif;text-decoration:none;text-align:center;transition:transform .15s,background .15s}
 .b:hover{background:#ff9250;transform:translateY(-2px)}
 .b:active{transform:scale(.98)}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
-.garante{font-size:16px;color:var(--fraco);margin-top:14px}
+.garante{font-size:15px;color:var(--fraco);margin-top:10px}
 /* topo */
-.topo{padding:24px 0 64px}
+.topo{padding:20px 0 44px}
 .topo .logo{width:118px;height:auto}
-.topo .g{margin-top:clamp(44px,7vw,68px)}
-.topo h1{font-size:clamp(40px,10.6vw,84px);max-width:12em}
-.total{display:block;font-size:clamp(54px,17.6vw,204px);line-height:.95;letter-spacing:-.03em;color:var(--fogo);font-variant-numeric:tabular-nums;white-space:nowrap;margin-bottom:.1em}
+.topo .g{margin-top:clamp(30px,4.4vw,48px)}
+.topo h1{font-size:clamp(36px,9.6vw,70px);max-width:12em}
+.total{display:block;font-size:clamp(54px,17.6vw,176px);line-height:.95;letter-spacing:-.03em;color:var(--fogo);font-variant-numeric:tabular-nums;white-space:nowrap;margin-bottom:.1em}
 .total.gira{display:flex;line-height:.84;margin-bottom:.16em}
 .total i{font-style:normal;display:block;height:.84em;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(transparent,#000 9%,#000 91%,transparent);padding:0 .035em;margin:0 -.035em}
 .total i{position:relative}
@@ -48,8 +47,9 @@ section{padding:clamp(72px,11vw,120px) 0}
 .total i b span{display:block;height:.84em;text-align:center}
 
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.topo p.sub{margin:24px 0 30px;max-width:48ch;font-size:clamp(19px,2vw,22px)}
-.tela{position:relative;width:min(100%,318px);margin:0 auto;aspect-ratio:9/16;border-radius:38px;overflow:hidden;border:9px solid #2a1c13;background:#000}
+.topo p.sub{margin:18px 0 24px;max-width:48ch;font-size:clamp(17px,1.8vw,20px)}
+.tela{position:relative;width:min(62%,250px);margin:0 auto;aspect-ratio:9/16;border-radius:32px;overflow:hidden;border:7px solid #2a1c13;background:#000}
+@media(min-width:820px){.tela{width:100%}}
 .tela video{width:100%;height:100%;object-fit:cover}
 .seta{flex:none;height:48px;padding:0 18px;border:2px solid var(--linha);border-radius:14px;background:none;font-weight:800;font-size:16px;transition:border-color .15s}
 .seta:hover{border-color:var(--fogo)}
@@ -58,14 +58,14 @@ section{padding:clamp(72px,11vw,120px) 0}
 .cab{display:flex;justify-content:space-between;align-items:end;gap:24px}
 .cab div{display:none;gap:10px}
 @media(min-width:760px){.cab div{display:flex}}
-.trilho{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:38px;padding:4px max(22px,calc((100vw - 1076px)/2)) 8px;scroll-padding-left:max(22px,calc((100vw - 1076px)/2))}
+.trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:24px;padding:4px max(22px,calc((100vw - 1076px)/2)) 8px;scroll-padding-left:max(22px,calc((100vw - 1076px)/2))}
 .trilho::-webkit-scrollbar{display:none}
-.trilho article{flex:0 0 min(66vw,270px);scroll-snap-align:start}
+.trilho article{flex:0 0 min(50vw,216px);scroll-snap-align:start}
 .trilho .quadro{border-radius:22px;overflow:hidden}
 .trilho video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#000}
-.trilho .num{font-size:42px;margin-top:16px}
-.trilho h3{font-size:17px;margin-top:8px}
-.trilho a{display:inline-block;padding:8px 0;color:var(--fraco);font-size:16px}
+.trilho .num{font-size:34px;margin-top:12px}
+.trilho h3{font-size:16px;margin-top:5px}
+.trilho a{display:inline-block;padding:8px 0;color:var(--fraco);font-size:15px}
 .trilho a:hover{color:var(--fogo)}
 /* play */
 .quadro{position:relative}
@@ -73,60 +73,64 @@ section{padding:clamp(72px,11vw,120px) 0}
 .play.parado::after{content:"";position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--fogo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 76'%3E%3Cpath d='M30 23v30l25-15z' fill='%231a0a02'/%3E%3C/svg%3E")}
 /* pedidos */
 .alto{background:var(--alto)}
-.pede{display:grid;gap:34px;margin-top:38px}
-.pedidos{display:grid;gap:12px;align-content:center}
-.pedidos button{text-align:left;padding:18px 20px;border:2px solid var(--linha);border-radius:20px 20px 20px 5px;background:none;font-size:18px;line-height:1.45;transition:background .2s,border-color .2s,color .2s}
+.pede{display:grid;gap:22px;margin-top:22px}
+.pedidos{display:grid;gap:9px;align-content:center}
+.pedidos button{text-align:left;padding:12px 16px;border:2px solid var(--linha);border-radius:16px 16px 16px 4px;background:none;font-size:16px;line-height:1.4;transition:background .2s,border-color .2s,color .2s}
 .pedidos button:hover{border-color:var(--fogo)}
 .pedidos button[aria-pressed=true]{background:var(--texto);border-color:var(--texto);color:var(--tinta);font-weight:700}
-@media(min-width:820px){.pede{grid-template-columns:1fr 318px;gap:70px}}
+@media(min-width:820px){.pede{grid-template-columns:1fr 250px;gap:60px;align-items:center}}
 /* precisa */
-.precisa{list-style:none;padding:0;margin:44px 0 0}
-.precisa li{display:grid;gap:6px;padding:28px 0;border-top:2px solid var(--linha)}
-.precisa .num{font-size:clamp(32px,7vw,46px)}
+.precisa{list-style:none;padding:0;margin:22px 0 0}
+.precisa li{display:grid;gap:4px;padding:16px 0;border-top:2px solid var(--linha)}
+.precisa .num{font-size:clamp(25px,5.6vw,34px)}
 .precisa p{color:var(--fraco)}
 .precisa strong{color:var(--texto)}
 @media(min-width:760px){.precisa li{grid-template-columns:330px 1fr;gap:40px;align-items:baseline}}
-/* gancho */
-.gancho form{display:grid;gap:12px;margin-top:30px;max-width:720px}
-.gancho label{font-weight:800}
-.campo{width:100%;min-height:62px;padding:14px 18px;border:2px solid #6b503d;border-radius:16px;background:var(--fundo);font-size:18px}
+/* ideias */
+.gancho label{display:block;font-weight:800;margin:20px 0 8px}
+.campo{width:100%;min-height:54px;padding:12px 16px;border:2px solid #6b503d;border-radius:14px;background:var(--fundo);font-size:17px}
 .campo::placeholder{color:#a58f7c}
-@media(min-width:620px){.linha{display:grid;grid-template-columns:1fr auto;gap:12px}}
-@media(max-width:619px){.linha{display:grid;gap:12px}}
-.ideias{display:flex;flex-wrap:wrap;gap:10px}
-.ideias button{min-height:46px;padding:0 18px;border:2px solid var(--linha);border-radius:23px;background:none;font-size:16px}
+.ideias{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.ideias button{min-height:44px;padding:0 16px;border:2px solid var(--linha);border-radius:22px;background:none;font-size:16px;transition:border-color .15s}
 .ideias button:hover{border-color:var(--fogo)}
-#saida{list-style:none;padding:0;margin:30px 0 0}
-#saida li{padding:18px 0;border-top:2px solid var(--linha);font:700 clamp(24px,5.4vw,36px)/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.ideias button[aria-pressed=true]{background:var(--texto);border-color:var(--texto);color:var(--tinta);font-weight:800}
+#saida{list-style:none;padding:0;margin:18px 0 0}
+#saida li{padding:13px 0;border-top:2px solid var(--linha);font:700 clamp(20px,4.9vw,27px)/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:-.015em;overflow-wrap:anywhere}
+.gancho .sub{margin-bottom:18px}
+@media(min-width:900px){.gancho .duas{display:grid;grid-template-columns:5fr 7fr;gap:60px;align-items:start}.gancho #saida{margin-top:20px}}
 /* dinheiro */
-.ganha{display:grid;gap:36px;margin-top:44px}
-.ganha .num{font-size:clamp(46px,11vw,64px);color:var(--fogo)}
-.ganha h3{margin:12px 0 6px}
-.ganha p{color:var(--fraco)}
-@media(min-width:820px){.ganha{grid-template-columns:repeat(3,1fr);gap:44px}}
-/* antes e depois */
-.compara{display:grid;gap:16px;margin-top:40px}
-.compara div{padding:28px 26px;border-radius:24px;border:2px solid var(--linha)}
+.ganha{display:grid;margin-top:20px}
+.ganha>div{display:grid;grid-template-columns:6.2em 1fr;gap:14px;align-items:center;padding:14px 0;border-top:2px solid var(--linha)}
+.ganha .num{font-size:clamp(30px,8vw,46px);color:var(--fogo);white-space:nowrap}
+.ganha .num small{display:block;font:800 14px/1.3 Manrope,sans-serif;letter-spacing:0;color:var(--texto);margin-top:4px;white-space:normal}
+.ganha p{color:var(--fraco);font-size:16px;line-height:1.45}
+@media(min-width:820px){.ganha{grid-template-columns:repeat(3,1fr);gap:36px}.ganha>div{display:block}.ganha p{margin-top:10px}}
+/* sozinho x kit: sempre lado a lado */
+.compara{display:grid;grid-template-columns:1fr 1.12fr;gap:10px;margin-top:22px}
+.compara div{padding:16px 14px;border-radius:18px;border:2px solid var(--linha)}
 .compara .bom{background:var(--texto);color:var(--tinta);border-color:var(--texto)}
-.compara ul{margin:14px 0 0;padding-left:20px}
-.compara li{margin-bottom:10px}
-.compara .ruim ul{color:var(--fraco)}
-@media(min-width:760px){.compara{grid-template-columns:1fr 1.15fr;align-items:center}.compara .bom{padding:42px 38px}}
-.meio{margin-top:40px}
+.compara ul{display:contents;list-style:none}
+.compara li{padding:10px 0;border-top:2px solid var(--linha);font-size:15px;line-height:1.35}
+.compara h3{padding-bottom:10px}
+.compara .bom li{border-color:#dcc8b0;font-weight:700}
+.compara .ruim li{color:var(--fraco)}
+.compara div{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+@media(min-width:760px){.compara{gap:18px}.compara div{padding:24px 28px}.compara li{font-size:17px}}
+.meio{margin-top:24px}
 /* oferta */
 .oferta{color-scheme:light;background:var(--fogo);color:var(--tinta);padding-bottom:0;overflow:clip}
-.oferta .g{display:grid;gap:30px}
-.oferta ul{list-style:none;padding:0;margin:26px 0 0}
-.oferta li{padding:13px 0;border-top:2px solid #b94c0f}
+.oferta .g{display:grid;gap:22px}
+.oferta ul{list-style:none;padding:0;margin:18px 0 0}
+.oferta li{padding:10px 0;font-size:16px;line-height:1.45;border-top:2px solid #b94c0f}
 .oferta li b{font-weight:800}
-.preco{font-size:clamp(76px,21vw,138px);margin:6px 0 10px}
-.oferta .b{background:var(--tinta);color:var(--texto);width:100%;min-height:70px;font-size:21px}
+.preco{font-size:clamp(66px,18.5vw,116px);margin:6px 0 10px}
+.oferta .b{background:var(--tinta);color:var(--texto);width:100%;min-height:62px;font-size:19px}
 .oferta .b:hover{background:#3a1a08}
 .oferta :focus-visible{outline-color:var(--tinta)}
-.pre{font-weight:800;font-size:20px}
+.pre{font-weight:800;font-size:17px}
 .oferta .garante{color:var(--tinta)}
-.oferta .foto{width:min(100%,400px);margin:10px auto 0;height:auto;border-radius:28px 28px 0 0}
-@media(min-width:900px){.oferta .g{grid-template-columns:1fr 1fr;gap:70px}.oferta .foto{align-self:end;grid-row:2}.oferta .pag{grid-row:1/3;grid-column:2;padding-bottom:80px}}
+.oferta .foto{width:min(72%,300px);margin:10px auto 0;height:auto;border-radius:28px 28px 0 0}
+@media(min-width:900px){.oferta .g{grid-template-columns:1fr 1fr;gap:70px}.oferta .foto{align-self:end;grid-row:2}.oferta .pag{grid-row:1/3;grid-column:2;padding-bottom:60px}}
 #form{display:grid;gap:8px;margin-top:20px}
 #form label{font-weight:800}
 #form .campo{background:#fff3e4;color:var(--tinta);border-color:var(--tinta);margin-bottom:8px}
@@ -137,13 +141,13 @@ section{padding:clamp(72px,11vw,120px) 0}
 /* perguntas */
 details{border-top:2px solid var(--linha)}
 details:last-of-type{border-bottom:2px solid var(--linha)}
-summary{cursor:pointer;padding:22px 44px 22px 0;font-size:20px;font-weight:800;line-height:1.3;list-style:none;position:relative}
+summary{cursor:pointer;padding:15px 40px 15px 0;font-size:18px;font-weight:800;line-height:1.3;list-style:none;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:30px;color:var(--fogo)}
+summary::after{content:"+";position:absolute;right:6px;top:8px;font-size:28px;color:var(--fogo)}
 details[open] summary::after{content:"–"}
-details p{color:var(--fraco);padding-bottom:24px}
-.lista{margin:38px 0 44px}
-footer{border-top:2px solid var(--linha);padding:34px 0 120px;font-size:15px;color:var(--fraco)}
+details p{color:var(--fraco);padding-bottom:16px;font-size:16px}
+.lista{margin:22px 0 28px}
+footer{border-top:2px solid var(--linha);padding:26px 0 104px;font-size:15px;color:var(--fraco)}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:16px}
 footer a{color:var(--texto);padding:8px 0}
 /* barra */
@@ -177,54 +181,53 @@ footer a{color:var(--texto);padding:8px 0}
 </section>
 
 <section><div class="w">
+  <h2>Quer renda extra com vídeo? É assim que as páginas ganham.</h2>
+  <div class="ganha">
+    <div><div class="num">10 mil<small>seguidores no TikTok</small></div><p>Com 100 mil views em 30 dias, a página pode entrar no programa que paga por views.</p></div>
+    <div><div class="num">1 mil<small>inscritos no YouTube</small></div><p>Com 10 milhões de views em Shorts em 90 dias, pode receber parte dos anúncios.</p></div>
+    <div><div class="num">Direto<small>sem esperar número</small></div><p>Vídeo para cliente, publi, afiliado ou um produto seu.</p></div>
+  </div>
+</div></section>
+
+<section class="alto"><div class="w">
   <h2>Você descreve. O Claude constrói.</h2>
-  <p class="sub">Toque em um pedido e veja a cena. São todas de vídeos meus, feitas desse jeito: pedindo, olhando e ajustando.</p>
+  <p class="sub">Toque em um pedido e veja a cena. Todas são de vídeos meus.</p>
   <div class="pede">
     <div class="pedidos" role="group" aria-label="Pedidos de exemplo">
-      <button aria-pressed="true" data-v="d_2027">Show da virada: multidão com a mão pra cima, fogos e um 2027 gigante caindo no palco.</button>
-      <button aria-pressed="false" data-v="d_mapa">Um mapa do Brasil em 3D. A câmera sai de São Paulo e voa até o Mato Grosso.</button>
-      <button aria-pressed="false" data-v="d_moedas">Chove moeda em cima do mapa e o valor vai subindo até parar.</button>
-      <button aria-pressed="false" data-v="d_balanca">Uma balança dourada: de um lado o show, do outro o hospital e a escola.</button>
+      <button aria-pressed="true" data-v="d_2027">Multidão com a mão pra cima, fogos e um 2027 gigante caindo no palco.</button>
+      <button aria-pressed="false" data-v="d_mapa">Um mapa do Brasil. A câmera voa de São Paulo até o Mato Grosso.</button>
+      <button aria-pressed="false" data-v="d_moedas">Chove moeda no mapa e o valor vai subindo.</button>
+      <button aria-pressed="false" data-v="d_balanca">Uma balança: de um lado o show, do outro o hospital.</button>
     </div>
     <div class="tela quadro"><video id="demo" muted playsinline loop preload="metadata" poster="img/d_2027.webp" src="img/d_2027.mp4" aria-label="Cena de um vídeo do Galho Explica"></video></div>
   </div>
 </div></section>
 
-<section class="alto"><div class="w">
+<section><div class="w">
   <h2>Você só vai precisar disto.</h2>
   <ul class="precisa">
     <li><div class="num">Seu computador</div><p>É nele que o vídeo é feito. A voz você grava no celular mesmo.</p></li>
-    <li><div class="num">O Claude</div><p>É uma inteligência artificial que conversa e também trabalha: cria os arquivos, escreve o código e roda tudo no seu computador. <strong>O Pro, o plano pago mais básico, já funciona.</strong></p></li>
-    <li><div class="num">O Blender, de graça</div><p>É o programa que desenha em 3D. <strong>Você instala e nem abre.</strong> O Claude comanda ele por código, por trás, enquanto você faz outra coisa.</p></li>
+    <li><div class="num">O Claude</div><p>É uma inteligência artificial que conversa e também trabalha: cria e roda tudo no seu computador. <strong>O Pro, o plano pago mais básico, já funciona.</strong></p></li>
+    <li><div class="num">O Blender, de graça</div><p>É o programa que desenha em 3D. <strong>Você instala e nem abre.</strong> O Claude comanda ele por trás.</p></li>
   </ul>
-  <a class="b cta meio" href="#oferta"></a>
 </div></section>
 
-<section class="gancho"><div class="w">
-  <h2>Seu primeiro vídeo começa agora.</h2>
-  <p class="sub">Escreva um assunto que você curte e leve três começos prontos. De graça.</p>
-  <form id="fg">
-    <label for="tema">Sobre o que você falaria?</label>
-    <div class="linha"><input class="campo" id="tema" maxlength="50" placeholder="o futebol brasileiro" autocomplete="off" required><button class="b">Criar meus começos</button></div>
-    <div class="ideias"><button type="button">o futebol</button><button type="button">a academia</button><button type="button">o funk</button><button type="button">a novela</button></div>
-  </form>
-  <ul id="saida" aria-live="polite"></ul>
-  <p class="sub" id="depois" hidden>Gostou de algum? No kit tem sete moldes como esses e o roteiro que vem depois deles.</p>
-</div></section>
-
-<section class="alto"><div class="w">
-  <h2>Quer fazer uma renda extra com vídeo? É assim que as páginas ganham.</h2>
-  <p class="sub">View é o começo. Estes são os caminhos que ela abre:</p>
-  <div class="ganha">
-    <div><div class="num">10 mil</div><h3>seguidores no TikTok</h3><p>Com 100 mil views em 30 dias, a página pode entrar no programa que paga por views em vídeos originais de 1 minuto ou mais.</p></div>
-    <div><div class="num">1 mil</div><h3>inscritos no YouTube</h3><p>Com 10 milhões de views em Shorts em 90 dias, o canal pode entrar no Programa de Parcerias e receber parte dos anúncios.</p></div>
-    <div><div class="num">Seu</div><h3>público, suas regras</h3><p>Publi, vídeo para cliente, afiliado ou um produto próprio. Quem tem atenção tem o que vender.</p></div>
-  </div>
+<section class="gancho alto"><div class="w">
+  <h2>Sobre o que seria o seu vídeo?</h2>
+  <div class="duas"><div>
+    <div class="ideias" id="temas" role="group" aria-label="Assuntos"></div>
+    <label for="tema">Ou escreva o seu assunto</label>
+    <input class="campo" id="tema" maxlength="50" placeholder="o futebol de várzea" autocomplete="off">
+  </div><div>
+    <ul id="saida" aria-live="polite"></ul>
+    <p class="sub">Gostou de alguma? O kit te leva da ideia até o vídeo pronto.</p>
+    <a class="b comprar" href="#oferta">Criar o meu vídeo</a>
+  </div></div>
 </div></section>
 
 <section><div class="w">
   <h2>Dá pra aprender sozinho. Eu aprendi.</h2>
-  <p class="sub">Só que eu refiz vídeo inteiro porque o personagem saiu torto, a palavra tampou o rosto ou o começo não prendia. O kit já vem com isso resolvido.</p>
+  <p class="sub">Só que eu refiz vídeo inteiro por causa de personagem torto e começo que não prendia. O kit já vem com isso resolvido.</p>
   <div class="compara">
     <div class="ruim"><h3>Sozinho</h3><ul><li>Juntar pedaço de tutorial</li><li>Encarar o Blender do zero</li><li>Ficar parado na tela em branco</li><li>Descobrir o erro depois de postar</li></ul></div>
     <div class="bom"><h3>Com o kit</h3><ul><li>Um caminho só, do tema até postar</li><li>O Claude mexe no Blender por você</li><li>Um exemplo pronto pra trocar e fazer seu</li><li>Uma prova da cena antes do vídeo inteiro</li></ul></div>
@@ -315,7 +318,7 @@ $(".preco").textContent = $(".barra-preco").textContent = VENDA.preco;
 $$(".cta").forEach(b => b.textContent = vende ? "Quero o kit por " + VENDA.preco : "Quero o preço de abertura");
 $("#barra-b").textContent = vende ? "Quero o kit" : "Quero o meu";
 $(".linha-preco").textContent = vende ? "Pagamento único e 7 dias de garantia." : "Entrar na lista é grátis.";
-if (vende) { const u = new URL(VENDA.link); new URLSearchParams(location.search).forEach((v, k) => k.startsWith("utm_") && u.searchParams.set(k, v)); $(".comprar").href = u; }
+if (vende) { const u = new URL(VENDA.link); new URLSearchParams(location.search).forEach((v, k) => k.startsWith("utm_") && u.searchParams.set(k, v)); $$(".comprar").forEach(b => b.href = u); }
 
 /* contador do topo: chega rápido no total e depois atualiza aos pulos, como o de uma live. Espera e pulo são sorteados,
    mas a média segue a da semana (VIEWS em 7 dias). Para depois de 10 minutos e descansa quando sai da tela. */
@@ -352,7 +355,7 @@ if (vende) { const u = new URL(VENDA.link); new URLSearchParams(location.search)
 const trilho = $("#trilho");
 for (const d of VIDEOS) { const e = document.createElement("article");
   e.innerHTML = `<div class="quadro"><video muted playsinline loop preload="none" poster="img/v_${d.a}.webp" src="img/v_${d.a}.mp4" aria-hidden="true"></video></div><div class="num">${d.v}</div><h3>${d.t}</h3><a href="https://www.instagram.com/galhoexplica/reel/${d.r}/" target="_blank" rel="noopener" aria-label="Ver no Instagram: ${d.t}">Ver no Instagram</a>`; trilho.append(e); }
-const passo = () => trilho.firstElementChild.offsetWidth + 18, pontas = () => { $("#ant").disabled = trilho.scrollLeft < 8; $("#prox").disabled = trilho.scrollLeft + trilho.clientWidth > trilho.scrollWidth - 8; };
+const passo = () => trilho.firstElementChild.offsetWidth + 14, pontas = () => { $("#ant").disabled = trilho.scrollLeft < 8; $("#prox").disabled = trilho.scrollLeft + trilho.clientWidth > trilho.scrollWidth - 8; };
 $("#ant").onclick = () => trilho.scrollBy({ left: -2 * passo(), behavior: calmo ? "auto" : "smooth" }); $("#prox").onclick = () => trilho.scrollBy({ left: 2 * passo(), behavior: calmo ? "auto" : "smooth" });
 trilho.addEventListener("scroll", pontas, { passive: true }); addEventListener("resize", pontas); pontas();
 
@@ -368,11 +371,28 @@ $$("video").forEach(v => { olho.observe(v);
   const ve = () => { b.classList.toggle("parado", v.paused); b.setAttribute("aria-label", v.paused ? "Tocar o vídeo" : "Pausar o vídeo"); };
   b.onclick = () => v.paused ? roda(v) : v.pause(); v.addEventListener("play", ve); v.addEventListener("pause", ve); ve(); });
 
-/* começos */
+/* ideias: cada assunto tem as suas. Assunto digitado usa as do tema parecido ou sorteia nos moldes livres */
+const TEMAS = {
+  "futebol": [/futebol|\b(copa|v[aá]rzea)\b/i, "Roubaram a taça da Copa no Rio. Ela nunca mais apareceu.", "O cachorro que achou a taça da Copa antes da polícia.", "Quanto ganha quem passa 90 minutos dentro do mascote?"],
+  "academia": [/\b(academia|treino|muscula[cç][aã]o|fitness)\b/i, "A esteira já foi castigo de presídio.", "E se todo mundo que paga a academia fosse no mesmo dia?", "O que o seu corpo faz no dia em que você desiste do treino."],
+  "funk": [/\bfunk\b/i, "Como uma batida de Miami virou a cara do Rio?", "O mesmo baile, contado pelo DJ, pela vizinha e pela polícia.", "Quanto custa fazer um funk tocar no Brasil inteiro?"],
+  "novela": [/\bnovelas?\b/i, "Quantos anos de cadeia essa vilã ia pegar?", "O dia em que o Brasil parou pra saber quem matou Odete Roitman.", "Pra onde vai a mansão da novela depois do último capítulo?"],
+  "comida": [/\b(comidas?|lanches?)\b/i, "O brigadeiro tem nome de militar. Sabe por quê?", "Quanto ar você paga num pacote de batata?", "A viagem de um pastel: da feira às 4 da manhã até a sua mão."],
+  "dinheiro": [/\b(dinheiro|grana|loteria)\b/i, "Achou uma mala de dinheiro na rua. Ela é sua?", "Tem prêmio de loteria que ninguém busca. Pra onde ele vai?", "Quanto custa fazer uma moeda de 1 real?"],
+  "carro": [/\b(carros?|fusca)\b/i, "O Fusca saiu de linha e voltou porque um presidente pediu.", "Quem decidiu que todo carro no Brasil seria branco, preto ou prata?", "A vida de um carro depois do ferro-velho."],
+  "games": [/\b(games?|videogames?)\b/i, "Enterraram milhares de jogos no deserto. E um dia acharam.", "Quantos crimes você comete em uma hora de jogo?", "Quanto custaria a casa do seu personagem na vida real?"]
+};
+const LIVRES = ["Quem mais ganha dinheiro com @? Não é quem você pensa.", "Tentei explicar @ pra minha avó. Olha no que deu.", "O erro mais caro da história de @.", "24 horas num Brasil sem @.", "A história mais absurda sobre @, e é verdade.", "O que um juiz diria sobre @?", "Um alienígena chega na Terra e a primeira coisa que vê é @.", "O dia em que tudo deu errado com @.", "Dá pra viver de @ no Brasil? Fiz a conta.", "O segredo de @ que só quem trabalha com isso sabe.", "O que acontece se proibirem @ amanhã?", "Um minuto nos bastidores de @."];
 const junta = s => s.replace(/\b(de|em) (o|a|os|as) /gi, (_, p, a) => (p.toLowerCase() === "de" ? "d" : "n") + a.toLowerCase() + " ");
-function cria() { const x = $("#tema").value.trim().replace(/[.?!]+$/, ""); if (!x) return; const s = $("#saida"); s.replaceChildren();
-  for (const f of [`Quanto dinheiro tem por trás de ${x}?`, `Você já viu ${x} mil vezes e nunca percebeu isto.`, `Imagina o Brasil um dia inteiro sem ${x}.`]) { const li = document.createElement("li"); li.textContent = junta(f); s.append(li); } $("#depois").hidden = false; }
-$("#fg").onsubmit = e => { e.preventDefault(); cria(); }; $$(".ideias button").forEach(b => b.onclick = () => { $("#tema").value = b.textContent; cria(); });
+const mostra = l => $("#saida").replaceChildren(...l.map(x => { const li = document.createElement("li"); li.textContent = x; return li; }));
+const marca = n => $$("#temas button").forEach(b => b.setAttribute("aria-pressed", b.textContent === n));
+const escolhe = n => { marca(n); mostra(TEMAS[n].slice(1)); };
+function escreve() { const x = $("#tema").value.trim().replace(/[.?!]+$/, ""); if (x.length < 3) return;
+  const n = Object.keys(TEMAS).find(k => TEMAS[k][0].test(x)); if (n) return escolhe(n);
+  marca(""); let h = 7; for (const c of x.toLowerCase()) h = (h * 31 + c.charCodeAt(0)) >>> 0; const i = h % 12, q = [1, 5, 7][h % 3]; /* o mesmo assunto dá sempre as mesmas três */
+  mostra([0, 1, 2].map(k => junta(LIVRES[(i + q * k) % 12].replace("@", x)))); }
+for (const n in TEMAS) { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => { $("#tema").value = ""; escolhe(n); }; $("#temas").append(b); }
+escolhe("futebol"); let pausa; $("#tema").oninput = () => { clearTimeout(pausa); pausa = setTimeout(escreve, 450); };
 
 /* barra do celular */
 let topo = true, of = false; const barra = () => $("#barra").classList.toggle("on", !topo && !of);
