@@ -15,7 +15,7 @@
 <style>
 *{box-sizing:border-box;min-width:0}
 :root{--fundo:#0e0906;--alto:#1b120c;--linha:#3b2a1f;--texto:#fff3e4;--fraco:#c9b5a2;--fogo:#ff7a2f;--tinta:#1a0a02}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
+html{scroll-behavior:smooth;scroll-padding-top:62px}
 body{margin:0;background:var(--fundo);color:var(--texto);font:500 17px/1.55 Manrope,system-ui,sans-serif;color-scheme:dark;overflow-x:clip}
 img,video{display:block;max-width:100%}
 button,input,textarea{font:inherit;color:inherit}
@@ -33,9 +33,18 @@ section{padding:clamp(46px,6.4vw,78px) 0}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .garante{font-size:15px;color:var(--fraco);margin-top:10px}
 /* topo */
-.topo{padding:20px 0 44px}
-.topo .logo{width:118px;height:auto}
-.topo .g{margin-top:clamp(30px,4.4vw,48px)}
+.topo{padding:16px 0 44px}
+/* barra fixa com a logo e a oferta */
+.fixo{position:sticky;top:0;z-index:6;background:#dea330;color:#4a0f1c}
+.fixo .w{display:flex;align-items:center;gap:20px;height:62px}
+.fixo img{width:auto;height:50px}
+.fixo p{margin-left:auto;font-weight:800;font-size:14px;line-height:1.2;text-align:right}
+.fixo b{display:block;font-size:20px}
+.fixo .b{display:none;min-height:42px;padding:8px 20px;border-radius:12px;background:#4a0f1c;color:#fff3e4;font-size:16px}
+.fixo .b:hover{background:#6a1a2b}
+.fixo :focus-visible{outline-color:#4a0f1c}
+@media(min-width:900px){.fixo .w{height:68px}.fixo img{height:56px}.fixo p{font-size:17px}.fixo b{display:inline;font-size:19px}.fixo .b{display:inline-flex}}
+.topo .g{margin-top:clamp(14px,2.6vw,28px)}
 .topo h1{font-size:clamp(36px,9.6vw,70px);max-width:12em}
 .total{display:block;font-size:clamp(54px,17.6vw,176px);line-height:.95;letter-spacing:-.03em;color:var(--fogo);font-variant-numeric:tabular-nums;white-space:nowrap;margin-bottom:.1em}
 .total.gira{display:flex;line-height:.84;margin-bottom:.16em}
@@ -153,9 +162,7 @@ footer a{color:var(--texto);padding:8px 0}
 /* barra */
 .barra{position:fixed;inset:auto 0 0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--alto);border-top:2px solid var(--linha);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
 .barra.on{transform:none;visibility:visible}
-.barra b{font-size:20px;line-height:1.15}
-.barra small{display:block;font-size:14px;font-weight:500;color:var(--fraco)}
-.barra .b{flex:none;min-height:52px;padding:10px 24px;font-size:17px}
+.barra .b{flex:1;min-height:52px;padding:10px 24px;font-size:17px}
 @media(min-width:900px){.barra{display:none}footer{padding-bottom:40px}}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -163,8 +170,8 @@ footer a{color:var(--texto);padding:8px 0}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="v" x="0" width="1" y="0" height="1"><feGaussianBlur stdDeviation="0 5"/></filter></svg>
-<header class="topo"><div class="w">
-  <img class="logo" src="img/banner.webp" alt="Galho Explica">
+<div class="fixo"><div class="w"><a href="#inicio" aria-label="Voltar ao começo"><img src="img/logo.webp" width="440" height="202" alt="Galho Explica"></a><p>Preço de abertura <b class="barra-preco"></b></p><a class="b" href="#oferta">Quero o kit</a></div></div>
+<header class="topo" id="inicio"><div class="w">
   <div class="g">
       <h1><span class="vh">6.541.032 views em 7 dias. Sem mostrar o rosto.</span><span aria-hidden="true"><span class="total" id="total">6.541.032</span>views em 7 dias. Sem mostrar o rosto.</span></h1>
       <p class="sub">Meus vídeos em 3D nascem de uma conversa com o Claude. Agora eu te mostro como fazer os seus, mesmo que você nunca tenha mexido com IA.</p>
@@ -289,7 +296,7 @@ footer a{color:var(--texto);padding:8px 0}
   <p style="max-width:80ch">Soma dos seis vídeos desta página no Instagram, YouTube e TikTok, de 26 de dezembro de 2026 a 1º de janeiro de 2027. O TikTok arredonda os números maiores. O contador parte desse total e sobe por estimativa, no ritmo médio dos 7 dias. Resultados variam. Regras de monetização: <a href="https://support.google.com/youtube/answer/13429240?hl=pt-BR">YouTube</a> e <a href="https://www.tiktok.com/support/faq_detail?id=7581821550694013452&amp;category=web_monetization">TikTok</a>. Produto independente, sem ligação com as marcas citadas.</p>
 </div></footer>
 
-<div class="barra" id="barra"><b><span class="barra-preco"></span><small>pagamento único</small></b><a class="b" href="#oferta" id="barra-b"></a></div>
+<div class="barra" id="barra"><a class="b" href="#oferta" id="barra-b"></a></div>
 
 <script>
 /* ===== EDITE AQUI =====
