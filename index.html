@@ -318,31 +318,21 @@ $$(".cta").forEach(b => b.textContent = vende ? "Quero o kit por " + VENDA.preco
 $(".linha-preco").textContent = vende ? "Pagamento único e 7 dias de garantia." : "Entrar na lista é grátis.";
 if (vende) { const u = new URL(VENDA.link); new URLSearchParams(location.search).forEach((v, k) => k.startsWith("utm_") && u.searchParams.set(k, v)); $$(".comprar").forEach(b => b.href = u); }
 
-/* contador do topo: chega rápido perto do total, dá um giro final e para no número certo. */
-{ const c = $("#total"), base = VIEWS, GIRA = 1858, CHEGA = 1100, GIRO = 1900, H = .84, casas = [];
+/* contador do topo: dispara, freia aos poucos e para no número certo. DURA = tempo total; FREIO maior = final mais lento. */
+{ const c = $("#total"), base = VIEWS, DURA = 5000, FREIO = 8, H = .84, casas = [];
   c.textContent = ""; c.classList.add("gira");
   [...base.toLocaleString("pt-BR")].forEach(x => { if (x === ".") { c.append("."); return; } const i = document.createElement("i"), b = document.createElement("b");
     b.innerHTML = Array.from({ length: 30 }, (_, n) => `<span>${n % 10}</span>`).join(""); i.append(b); c.append(i); casas.unshift(b); });
   /* desfoque de movimento: uma cópia da tira já desfocada na vertical, que aparece conforme a velocidade */
   const borrado = casas.map(b => { if (calmo) return null; const g = document.createElement("b"); g.className = "rastro"; g.innerHTML = `<u>${b.innerHTML}</u>`; b.after(g); return g; });
   const ajusta = () => $("#v feGaussianBlur").setAttribute("stdDeviation", "0 " + (parseFloat(getComputedStyle(c).fontSize) * .05).toFixed(1)); ajusta(); addEventListener("resize", ajusta);
-  const leva = (b, p) => b.style.transform = `translateY(${-H * p}em)`, poe = (b, p, anda = 0) => { leva(b, p); const g = borrado[casas.indexOf(b)]; if (!g) return; const f = Math.min(1, Math.abs(anda) / .16); b.style.opacity = 1 - f * f; g.style.opacity = f ? Math.min(1, f * 1.4) : 0; leva(g, p); }, casa = (v, k) => Math.floor(v / 10 ** k) % 10, espera = ms => new Promise(ok => setTimeout(ok, ms));
-  let v = 0;
-  const entrada = () => new Promise(ok => { const t0 = performance.now(); let ult = 0;
-    (function f(t) { const k = Math.min(1, Math.max(0, (t - t0) / CHEGA)), some = 1 - k; ult = v; v = Math.round((base - GIRA) * (1 - some ** 4)); let antes = 0;
-      casas.forEach((b, n) => { const q = v / 10 ** n, p = n ? Math.floor(q) % 10 + Math.max(0, antes - 9) : q % 10; antes = p; calmo || k === 1 ? poe(b, casa(v, n)) : poe(b, p, (v - ult) / 10 ** n); });
-      k < 1 ? requestAnimationFrame(f) : ok(); })(t0); });
-  const pula = async n => { const de = v; v = Math.min(base, v + n); const mexe = casas.map((b, k) => [b, casa(de, k), casa(v, k)]).filter(([, a, z]) => a !== z);
-    if (calmo) { mexe.forEach(([b, , z]) => poe(b, z)); return; }
-    /* cada casa roda até o número novo: a última dá mais voltas, as outras menos; o desfoque segue a velocidade */
-    const gira = mexe.map(([b, a, z]) => { const k = casas.indexOf(b), voltas = Math.min(Math.floor((v - de) / 10 ** (k + 1)), k < 2 ? 1 : 0); return { b, k, a, anda: (z - a + 10) % 10 + 10 * voltas, z, dura: GIRO - 220 * Math.min(k, 3), p: a }; });
-    if (casa(de, 0) === casa(v, 0) && v - de >= 10) gira.push({ b: casas[0], k: 0, a: casa(de, 0), anda: 10, z: casa(v, 0), dura: GIRO, p: casa(de, 0) });
-    await new Promise(ok => { const t0 = performance.now(); let ult = t0; (function f(t) { const dt = Math.max(8, t - ult); ult = t; let fim = true;
-      for (const g of gira) { const k = Math.min(1, Math.max(0, (t - t0) / g.dura)), e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2, p = g.a + g.anda * e; if (k < 1) fim = false;
-        poe(g.b, p, (p - g.p) * 16 / dt); g.p = p; }
-      fim ? ok() : requestAnimationFrame(f); })(t0); });
-    gira.forEach(g => poe(g.b, g.z)); };
-  casas.forEach(b => poe(b, 0)); new IntersectionObserver(async ([e], o) => { if (!e.isIntersecting) return; o.disconnect(); await entrada(); await pula(GIRA); }).observe(c); }
+  const leva = (b, p) => b.style.transform = `translateY(${-H * p}em)`, poe = (b, p, anda = 0) => { leva(b, p); const g = borrado[casas.indexOf(b)]; if (!g) return; const f = Math.min(1, Math.abs(anda) / .16); b.style.opacity = 1 - f * f; g.style.opacity = f ? Math.min(1, f * 1.4) : 0; leva(g, p); }, casa = (v, k) => Math.floor(v / 10 ** k) % 10;
+  const final = () => casas.forEach((b, n) => poe(b, casa(base, n)));
+  const entrada = () => { if (calmo) return final(); let t0, ult = 0, antesT = 0;
+    requestAnimationFrame(function f(t) { t0 ??= t; const k = Math.min(1, (t - t0) / DURA), v = base * (1 - (1 - k) ** FREIO), anda = (v - ult) * 16 / Math.max(8, t - antesT); ult = v; antesT = t; if (k === 1) return final();
+      let antes = 0; casas.forEach((b, n) => { const q = v / 10 ** n, p = n ? Math.floor(q) % 10 + Math.max(0, antes - 9) : q % 10; antes = p; poe(b, p, anda / 10 ** n); }); /* cada casa só vira quando a da direita passa do 9 */
+      requestAnimationFrame(f); }); };
+  casas.forEach(b => poe(b, 0)); new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); entrada(); } }).observe(c); }
 
 /* portfólio */
 const trilho = $("#trilho");
